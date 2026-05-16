@@ -23,7 +23,7 @@ void main() {
     expect(find.text('Light mode'), findsOneWidget);
   });
 
-  testWidgets('single property mode shows expense input and long-term charts', (
+  testWidgets('single property mode starts empty without long-term charts', (
     tester,
   ) async {
     tester.view.physicalSize = const Size(1440, 1800);
@@ -37,9 +37,9 @@ void main() {
     await tester.pump(const Duration(milliseconds: 250));
 
     expect(find.text('Monthly expenses'), findsWidgets);
-    expect(find.text('Equity ownership over time'), findsOneWidget);
-    expect(find.text('Debt remaining over time'), findsOneWidget);
-    expect(find.text('Interest cost over time'), findsOneWidget);
-    expect(find.text('Estimated property value over time'), findsOneWidget);
+    expect(find.text('Equity ownership over time'), findsNothing);
+    expect(find.text('Debt remaining over time'), findsNothing);
+    expect(find.text('Interest cost over time'), findsNothing);
+    expect(find.text('Estimated property value over time'), findsNothing);
   });
 }

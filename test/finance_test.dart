@@ -4,6 +4,24 @@ import 'package:flutter_app/stamp_duty.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  const seededInputs = AppInputs(
+    housePriceA: 630000,
+    housePriceB: 685000,
+    rentPerRoomA: 200,
+    rentedRoomsA: 2,
+    rentPerRoomB: 200,
+    rentedRoomsB: 3,
+    monthlyOffsetContributionA: 1000,
+    monthlyOffsetContributionB: 1000,
+    monthlyExpensesA: 0,
+    monthlyExpensesB: 0,
+    annualInterestRatePercent: 4.5,
+    totalSavings: 80000,
+    loanTermYears: 30,
+    annualPropertyGrowthPercent: 2.5,
+    extraUpfrontCosts: 2000,
+  );
+
   test('zero interest repayment splits principal evenly across term', () {
     expect(calculateMonthlyRepayment(360000, 0, 30), 1000);
   });
@@ -16,8 +34,8 @@ void main() {
     expect(result.concessionAmount, 26296);
   });
 
-  test('default House A scenario allocates settlement costs and deposit', () {
-    final scenario = calculateScenario(HouseKey.a, 630000, const AppInputs());
+  test('seeded House A scenario allocates settlement costs and deposit', () {
+    final scenario = calculateScenario(HouseKey.a, 630000, seededInputs);
 
     expect(scenario.upfrontCosts, 10561);
     expect(scenario.governmentFeesTotal, 8561);
@@ -27,11 +45,27 @@ void main() {
   });
 
   test('monthly expenses increase holding cost and cash invested', () {
-    final base = calculateScenario(HouseKey.a, 630000, const AppInputs());
+    final base = calculateScenario(HouseKey.a, 630000, seededInputs);
     final withExpenses = calculateScenario(
       HouseKey.a,
       630000,
-      const AppInputs(monthlyExpensesA: 500),
+      const AppInputs(
+        housePriceA: 630000,
+        housePriceB: 685000,
+        rentPerRoomA: 200,
+        rentedRoomsA: 2,
+        rentPerRoomB: 200,
+        rentedRoomsB: 3,
+        monthlyOffsetContributionA: 1000,
+        monthlyOffsetContributionB: 1000,
+        monthlyExpensesA: 500,
+        monthlyExpensesB: 0,
+        annualInterestRatePercent: 4.5,
+        totalSavings: 80000,
+        loanTermYears: 30,
+        annualPropertyGrowthPercent: 2.5,
+        extraUpfrontCosts: 2000,
+      ),
     );
 
     expect(withExpenses.monthlyExpenses, 500);
